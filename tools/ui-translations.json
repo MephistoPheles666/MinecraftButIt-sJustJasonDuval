@@ -1,0 +1,20 @@
+{
+  "en_us": {
+    "key.jasonvoices.menu": "Open Jason Voices settings",
+    "key.category.jasonvoices.controls": "Jason Voices",
+    "jasonvoices.toggle": "Voices: %s",
+    "jasonvoices.help": "Changes take effect immediately and are saved automatically. Turning voices off restores vanilla sounds. In multiplayer this affects only your client.",
+    "jasonvoices.save_failed": "Jason Voices: could not save the setting. The change is active for this session.",
+    "jasonvoices.voices_on": "Voices: ON",
+    "jasonvoices.voices_off": "Voices: OFF"
+  },
+  "hu_hu": {
+    "key.jasonvoices.menu": "Jason Voices be\u00e1ll\u00edt\u00e1sok megnyit\u00e1sa",
+    "key.category.jasonvoices.controls": "Jason Voices",
+    "jasonvoices.toggle": "Besz\u00e9d: %s",
+    "jasonvoices.help": "A v\u00e1ltoz\u00e1s azonnal \u00e9rv\u00e9nyes, \u00e9s automatikusan elment\u0151dik. Kikapcsolva az eredeti mobhangok hallhat\u00f3k. Multiplayerben csak a saj\u00e1t kliensedre vonatkozik.",
+    "jasonvoices.save_failed": "Jason Voices: a be\u00e1ll\u00edt\u00e1s ment\u00e9se nem siker\u00fclt. A v\u00e1ltoz\u00e1s ebben a munkamenetben \u00e9rv\u00e9nyes.",
+    "jasonvoices.voices_on": "Besz\u00e9d: BE",
+    "jasonvoices.voices_off": "Besz\u00e9d: KI"
+  }
+}

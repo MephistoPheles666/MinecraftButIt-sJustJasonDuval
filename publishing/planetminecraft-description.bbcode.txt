@@ -1,0 +1,48 @@
+[b]Jason Voices[/b]
+
+[b]By Sir Mephisto Pheles[/b]
+[b]Minecraft Java 26.3 · Fabric · MIT-0[/b]
+
+[b]Introduction[/b]
+
+Give Minecraft a voice. Jason Voices adds event-based dialogue to living mobs, NPCs, and your player character using a library of [b]49,162 prerecorded English voice clips[/b]. Hear casual reactions while creatures idle, angry lines when they take damage, farewells when they die, and occasional comments on what your character is doing.
+
+[b]Features[/b]
+
+[list]
+[*][b]Idle, hurt, and death voices:[/b] separate configurable pools for living mobs, NPCs, and players, including entities without their own vanilla ambient voice.
+[*][b]Reactive combat dialogue:[/b] every new damage event interrupts the actor's current hurt line and immediately plays the next clip.
+[*][b]Villager interaction and trading:[/b] short responses such as yeah, okay, alright, huh, and wow, plus greetings and thanks.
+[*][b]Player commentary:[/b] a 10% base chance of relevant remarks after supported actions such as mining, breaking gold ore, chopping logs, or making a kill. Cow kills have their own pool, including "Bye, cow." An eight-second activity cooldown keeps commentary from firing constantly.
+[*][b]Persistent shuffle pools:[/b] each clip in a pool is used before a new order starts. The next cycle cannot begin with the previous cycle's last clip. Identical pools share their cycle, and normal world saves preserve progress.
+[*][b]In-game on/off switch:[/b] press [b]F8[/b], use [b]Mod Menu > Jason Voices > Configure[/b], or enter [b]/jasonvoicesclient[/b]. Changes apply immediately and are saved automatically. F8 can be rebound in Minecraft's key settings.
+[*][b]Restore vanilla voices instantly:[/b] switching off stops current custom voices and allows the original vocal sounds again. In multiplayer, the switch affects your client.
+[*][b]Local playback:[/b] voices are included in the release JAR. No separate resource pack, account, or online dialogue service is needed to play.
+[*][b]Configurable voices:[/b] adjust pools, volumes, timing, hearing range, and nearby speaker limits in the configuration files.
+[/list]
+
+[b]Install[/b]
+
+1. Install [b]Minecraft Java 26.3[/b], [b]Java 25[/b], [b]Fabric Loader 0.20.1 or newer[/b], and [b]Fabric API for Minecraft 26.3[/b].
+2. Download the normal Jason Voices mod JAR and place it in your instance's [b]mods[/b] folder. When updating, remove the previous Jason Voices JAR first.
+3. Launch the Fabric profile and enter a world. In singleplayer, the server component starts automatically.
+4. Optionally install [b]Mod Menu[/b] for access through its configuration button. The F8 menu and client commands work without it.
+5. For multiplayer, install Jason Voices and Fabric API on the server and on each client that should hear the voices.
+
+Fabric API is required, but the mod does not require one exact API release. [b]0.161.0+26.3, 0.168.0+26.3, and 0.169.0+26.3[/b] were tested in Minecraft; Fabric API itself must support Minecraft 26.3. Mod Menu [b]21.0.1[/b] was also tested. Other Minecraft versions, Forge, and NeoForge are not supported by this release.
+
+Do not install the source ZIP or the [b]-sources.jar[/b] as a mod. You do not need Python or FFmpeg to play.
+
+[b]Uninstall[/b]
+
+Close Minecraft, then remove the Jason Voices JAR from the [b]mods[/b] folder. Stop a dedicated server before removing the server copy.
+
+You may also delete [b]config/jasonvoices.json[/b], [b]config/jasonvoices-client.json[/b], and each world's [b]data/jasonvoices-shuffle.json[/b] to remove saved settings and shuffle progress. Keep Fabric API and Mod Menu if other installed mods use them. Jason Voices adds no blocks, items, or entities that require world conversion.
+
+For temporary silence, use F8 or [b]/jasonvoicesclient off[/b] instead of uninstalling.
+
+[b]Disclaimer[/b]
+
+This is an unofficial fan project and is not affiliated with or endorsed by Mojang or Microsoft. The supplied dialogue includes [b]strong language, threats, and mature themes[/b]. Automated transcription and categorization can occasionally select a line that does not perfectly fit the situation. Different recordings of identical words count as different clips. Only actual damage triggers hurt dialogue; vanilla damage immunity still applies.
+
+The mod's source code and documentation are licensed under [b]MIT-0[/b]. Original recordings and trademarks remain subject to their respective owners' rights; the code license does not transfer those rights. Development tools and project text used AI assistance. During gameplay, the mod selects existing recordings rather than generating dialogue through an online service.

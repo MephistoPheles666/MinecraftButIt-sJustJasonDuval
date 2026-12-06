@@ -1,0 +1,35 @@
+name: Full build with release audio
+
+on:
+  workflow_dispatch:
+    inputs:
+      voice_jar_url:
+        description: HTTPS download URL for the original JAR matching voice-assets.lock.json
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  full-build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '25'
+      - uses: gradle/actions/wrapper-validation@v6
+      - uses: gradle/actions/setup-gradle@v6
+      - name: Restore checksum-verified voice assets
+        env:
+          VOICE_JAR_URL: ${{ inputs.voice_jar_url }}
+        run: python3 tools/prepare_voice_assets.py --url "$VOICE_JAR_URL"
+      - run: chmod +x ./gradlew
+      - name: Build full mod and run all eight unit tests
+        run: ./gradlew build
+      - uses: actions/upload-artifact@v7
+        with:
+          name: Jason-Voices-full-build
+          path: build/libs/*.jar

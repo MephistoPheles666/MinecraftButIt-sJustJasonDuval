@@ -1,0 +1,27 @@
+name: Source checks
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  source-checks:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '25'
+      - uses: gradle/actions/wrapper-validation@v6
+      - uses: gradle/actions/setup-gradle@v6
+      - run: chmod +x ./gradlew
+      - name: Compile sources and run seven audio-independent tests
+        run: >-
+          ./gradlew compileJava compileClientJava test -x validateVoiceAssets
+          --tests 'hu.yello.jasonvoices.core.ShuffleBagTest'
+          --tests 'hu.yello.jasonvoices.ShuffleStoreTest'
+          --tests 'hu.yello.jasonvoices.core.VoicePolicyTest.activityChanceHasCorrectBoundaryAndDefaultsToTenPercent'
+          --tests 'hu.yello.jasonvoices.core.VoicePolicyTest.muteOnlyEntityVocalizationsPreservingStepsAndWorldSound'
+      # No installable JAR is published by this job: recordings are intentionally absent.

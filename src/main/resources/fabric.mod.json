@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "id": "jasonvoices",
+  "version": "${version}",
+  "name": "Jason Voices",
+  "description": "Event-aware NPC, mob and player dialogue with persistent non-repeating voice pools.",
+  "authors": [
+    "Sir Mephisto Pheles"
+  ],
+  "license": "MIT-0",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "hu.yello.jasonvoices.JasonVoices"
+    ],
+    "client": [
+      "hu.yello.jasonvoices.client.JasonVoicesClient"
+    ],
+    "modmenu": [
+      "hu.yello.jasonvoices.client.ModMenuIntegration"
+    ]
+  },
+  "mixins": [
+    "jasonvoices.mixins.json",
+    {
+      "config": "jasonvoices.client.mixins.json",
+      "environment": "client"
+    }
+  ],
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "26.3",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}
